@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat — Audio Signal Processing Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🎵</span>
+            <span class="nav-title">Audio Signal Processing Agent</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">🏠 Home</a>
+            <a href="/analyze" class="nav-link">📊 Analyze</a>
+            <a href="/chat" class="nav-link active">🤖 AI Chat</a>
+            <a href="/about" class="nav-link">ℹ️ About</a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>🤖 AI Chat Assistant</h1>
+            <p>Chat with IBM WatsonX AI — your expert in digital signal processing, audio analysis, and Python audio libraries.</p>
+        </div>
+
+        <div class="chat-layout">
+            <!-- Sidebar: Model & Suggestions -->
+            <div class="chat-sidebar">
+                <div class="card">
+                    <div class="card-header">🤖 Model Selection</div>
+                    <div class="card-body">
+                        <select id="modelSelect" class="form-select">
+                            <option value="ibm/granite-13b-chat-v2">IBM Granite 13B Chat v2</option>
+                            <option value="ibm/granite-3-8b-instruct">IBM Granite 3 8B Instruct</option>
+                            <option value="meta-llama/llama-3-70b-instruct">Meta LLaMA 3 70B Instruct</option>
+                            <option value="meta-llama/llama-3-8b-instruct">Meta LLaMA 3 8B Instruct</option>
+                            <option value="mistralai/mixtral-8x7b-instruct-v01">Mistral Mixtral 8x7B</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">💡 Quick Questions</div>
+                    <div class="card-body">
+                        <div class="quick-questions" id="quickQuestions">
+                            <button class="quick-btn" data-q="What is the MFCC and how is it used in audio classification?">What is MFCC?</button>
+                            <button class="quick-btn" data-q="Explain the Fast Fourier Transform (FFT) and its applications in audio processing">What is FFT?</button>
+                            <button class="quick-btn" data-q="How do I remove background noise from audio using Python librosa and scipy?">Noise Removal in Python</button>
+                            <button class="quick-btn" data-q="What is the difference between mel spectrogram and linear spectrogram?">Mel vs Linear Spectrogram</button>
+                            <button class="quick-btn" data-q="How to detect beats and estimate tempo in music using librosa?">Beat Detection</button>
+                            <button class="quick-btn" data-q="Explain harmonic-percussive source separation (HPSS) in audio">HPSS Separation</button>
+                            <button class="quick-btn" data-q="What is spectral centroid and what does it tell us about audio?">Spectral Centroid</button>
+                            <button class="quick-btn" data-q="How to build a real-time audio processing pipeline in Python?">Real-time Pipeline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">⚙️ Pipeline Builder</div>
+                    <div class="card-body">
+                        <textarea id="pipelineTask" class="form-textarea" rows="3" placeholder="Describe your audio task..."></textarea>
+                        <button id="pipelineBtn" class="btn btn-secondary btn-full" style="margin-top:0.5rem;">
+                            ⚙️ Generate Pipeline
+                        </button>
+                    </div>
+                </div>
+
+                <button id="clearChatBtn" class="btn btn-danger btn-full" style="margin-top:0.5rem;">
+                    🗑️ Clear Conversation
+                </button>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-main">
+                <div class="chat-window" id="chatWindow">
+                    <div class="chat-welcome" id="chatWelcome">
+                        <div class="welcome-icon">🤖</div>
+                        <h3>IBM WatsonX Audio Expert</h3>
+                        <p>Ask me anything about digital signal processing, audio analysis, Python audio libraries (librosa, scipy, pydub), spectrograms, noise reduction, feature extraction, and more!</p>
+                        <div class="welcome-tags">
+                            <span class="tag">FFT</span>
+                            <span class="tag">MFCC</span>
+                            <span class="tag">Spectrograms</span>
+                            <span class="tag">Noise Reduction</span>
+                            <span class="tag">Beat Detection</span>
+                            <span class="tag">librosa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-input-row">
+                        <textarea
+                            id="chatInput"
+                            class="chat-input"
+                            placeholder="Ask about DSP, audio features, Python code examples..."
+                            rows="2"
+                        ></textarea>
+                        <button id="sendBtn" class="btn btn-primary send-btn">
+                            <span>📤</span>
+                        </button>
+                    </div>
+                    <div class="chat-input-hint">Press Ctrl+Enter to send</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>🎵 <strong>Audio Signal Processing Assistant Agent</strong> — Powered by IBM WatsonX AI</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>

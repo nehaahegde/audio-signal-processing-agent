@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analysis — Audio Signal Processing Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🎵</span>
+            <span class="nav-title">Audio Signal Processing Agent</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">🏠 Home</a>
+            <a href="/analyze" class="nav-link active">📊 Analyze</a>
+            <a href="/chat" class="nav-link">🤖 AI Chat</a>
+            <a href="/about" class="nav-link">ℹ️ About</a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>📊 Audio Analysis</h1>
+            <p>Upload an audio file to extract DSP features, generate visualizations, and receive an AI-powered analysis report.</p>
+        </div>
+
+        <div class="analyze-layout">
+            <!-- Left: Upload -->
+            <div class="analyze-left">
+                <div class="card">
+                    <div class="card-header">
+                        <span>📂 Upload Audio File</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-icon">🎵</div>
+                            <p class="upload-text">Drag & Drop audio file here</p>
+                            <p class="upload-sub">or click to browse</p>
+                            <p class="upload-formats">WAV · MP3 · FLAC · OGG · AIFF · M4A</p>
+                            <input type="file" id="audioFile" accept=".wav,.mp3,.flac,.ogg,.aiff,.aif,.m4a,.webm" hidden>
+                        </div>
+
+                        <div id="filePreview" class="file-preview hidden">
+                            <div class="file-info">
+                                <span class="file-icon">🎵</span>
+                                <div>
+                                    <div class="file-name" id="fileName"></div>
+                                    <div class="file-size" id="fileSize"></div>
+                                </div>
+                            </div>
+                            <audio id="audioPlayer" controls class="audio-player"></audio>
+                        </div>
+
+                        <button id="analyzeBtn" class="btn btn-primary btn-full hidden">
+                            🔬 Analyze Audio
+                        </button>
+
+                        <div id="loadingBar" class="loading-bar hidden">
+                            <div class="loading-progress"></div>
+                            <div class="loading-text">⚙️ Extracting features & generating plots...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="card" id="metricsCard" style="display:none;">
+                    <div class="card-header">📈 Key Metrics</div>
+                    <div class="card-body">
+                        <div class="metrics-grid" id="metricsGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Results -->
+            <div class="analyze-right">
+                <!-- AI Analysis -->
+                <div class="card" id="aiAnalysisCard" style="display:none;">
+                    <div class="card-header">
+                        <span>🤖 WatsonX AI Analysis</span>
+                        <span class="badge-ai">IBM WatsonX</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="ai-analysis-content" id="aiAnalysisContent"></div>
+                    </div>
+                </div>
+
+                <!-- Plot Tabs -->
+                <div class="card" id="plotsCard" style="display:none;">
+                    <div class="card-header">📉 Signal Visualizations</div>
+                    <div class="card-body">
+                        <div class="plot-tabs">
+                            <button class="plot-tab active" data-plot="waveform">🌊 Waveform</button>
+                            <button class="plot-tab" data-plot="spectrogram">🌈 Spectrogram</button>
+                            <button class="plot-tab" data-plot="mfcc">🎛 MFCC</button>
+                            <button class="plot-tab" data-plot="spectral_features">📡 Spectral</button>
+                            <button class="plot-tab" data-plot="chroma">🎼 Chroma</button>
+                            <button class="plot-tab" data-plot="fft_spectrum">📊 FFT</button>
+                        </div>
+                        <div class="plot-display">
+                            <img id="plotImage" src="" alt="Signal plot" class="plot-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Feature Table -->
+        <div class="card" id="featTableCard" style="display:none; margin-top:1.5rem;">
+            <div class="card-header" style="cursor:pointer;" id="featTableToggle">
+                📋 Full Feature Table <span style="float:right;">▼</span>
+            </div>
+            <div class="card-body" id="featTableBody">
+                <table class="data-table" id="featuresTable">
+                    <thead>
+                        <tr><th>Feature</th><th>Value</th></tr>
+                    </thead>
+                    <tbody id="featuresTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>🎵 <strong>Audio Signal Processing Assistant Agent</strong> — Powered by IBM WatsonX AI</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/analyze.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────
+# Audio Signal Processing Assistant Agent — Dependencies
+# Compatible with Python 3.9 – 3.14
+# ─────────────────────────────────────────────────────────────
+
+# Flask Web Framework
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Streamlit UI
+streamlit>=1.35.0
+
+# WatsonX / IBM AI SDK
+# ibm-watsonx-ai 1.9.x is the latest on PyPI (1.0.10 no longer exists)
+ibm-watsonx-ai>=1.9.0
+ibm-cloud-sdk-core>=3.28.0
+
+# Audio Processing
+librosa>=1.0.0
+soundfile>=0.12.1
+numpy>=1.26.0
+scipy>=1.13.0
+pydub>=0.25.1
+
+# Signal Processing & Visualization
+matplotlib>=3.9.0
+plotly>=5.22.0
+pandas>=2.2.0
+
+# File Handling
+python-dotenv>=1.0.1
+requests>=2.32.0
+
+# Additional Audio Tools
+audioread>=3.0.1
+resampy>=0.4.3
+# numba & llvmlite: use latest to get Python 3.12+ wheels
+numba>=0.68.0
+llvmlite>=0.50.0
+
+# UI Enhancement for Streamlit
+altair>=5.3.0
